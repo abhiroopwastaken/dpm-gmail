@@ -1,5 +1,6 @@
 import { getApp, getApps, initializeApp } from 'firebase/app'
 import {
+	type Auth,
 	updateProfile,
 	GoogleAuthProvider,
 	getAuth,
@@ -25,7 +26,7 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig)
 
-const auth = getAuth(app)
+const auth: Auth | null = typeof window !== 'undefined' ? getAuth(app) : null
 const db = getFirestore(app)
 
 export {

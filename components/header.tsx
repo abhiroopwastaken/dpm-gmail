@@ -22,10 +22,9 @@ const Header = () => {
 	const userSignedOutHandler = () => {
 		if (user) {
 			auth
-				.signOut()
+				?.signOut()
 				.then(() => {})
 				.catch((error: any) => {
-					const errorCode = error?.code
 					const errorMessage = error?.message
 					alert(errorMessage)
 				})

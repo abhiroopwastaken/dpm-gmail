@@ -45,6 +45,11 @@ const HomePage = ({ allEmailsProps }: Props) => {
 		useSelector(selectDigest)
 
 	useEffect(() => {
+		if (!auth) {
+			dispatch(setLogOutState())
+			return
+		}
+
 		const unsubscribe = auth.onAuthStateChanged((authenticatedUser) => {
 			if (authenticatedUser && authenticatedUser?.email) {
 				dispatch(
